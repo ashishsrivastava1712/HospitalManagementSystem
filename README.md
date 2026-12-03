@@ -206,8 +206,15 @@ HospitalManagementSystem/
                         ├── controller/
                         │   ├── AuthControllerTest.java
                         │   └── PatientControllerTest.java
+                        ├── dto/
+                        │   ├── AuthRequestTest.java
+                        │   ├── AuthResponseTest.java
+                        │   └── PatientDtoTest.java
                         ├── entity/
-                        │   └── EntityTest.java
+                        │   ├── EntityTest.java
+                        │   ├── PatientTest.java
+                        │   ├── RoleTest.java
+                        │   └── UserTest.java
                         ├── repository/
                         │   ├── PatientRepositoryTest.java
                         │   └── UserRepositoryTest.java
@@ -438,12 +445,15 @@ The codebase includes comprehensive unit tests verifying controller mocking, JWT
 ```
 
 ### Test Suite Structure
-* `AuthControllerTest`: Validates registration and login endpoints, checking status codes and response bodies.
-* `PatientControllerTest`: Verifies patient CRUD operations using Mockito test doubles.
-* `JwtServiceTest`: Tests token generation, subject claim extraction, expiration checking, and signature validation.
-* `JwtAuthenticationFilterTest`: Validates authorization header parsing, token validation, and SecurityContext injection.
-* `SecurityConfigTest`: Ensures BCrypt password encoder accurately matches plain passwords against hashed representations.
-* `PatientServiceTest` and `AuthServiceTest`: Complete business logic verification isolating database calls.
+Every Java source file under `src/main/java` has a corresponding unit test file under `src/test/java` following the exact same package hierarchy (17 test classes covering all layers):
+
+* `HospitalManagementSystemApplicationTests`: Verifies Spring Boot application context startup.
+* `AuthControllerTest` and `PatientControllerTest`: Validate registration, login, and patient CRUD endpoints using Mockito test doubles.
+* `AuthRequestTest`, `AuthResponseTest`, and `PatientDtoTest`: Verify DTO constructors, getters/setters, and Jakarta Bean Validation positive/negative constraints (`@NotBlank`, `@Email`, `@Min`).
+* `EntityTest`, `PatientTest`, `RoleTest`, and `UserTest`: Validate JPA entities, Lombok builders, mutators, and `Role` enum lookup/error handling.
+* `JwtServiceTest`, `JwtAuthenticationFilterTest`, and `SecurityConfigTest`: Test JWT generation, claim extraction, signature/filter validation, and BCrypt password encoding.
+* `PatientRepositoryTest` and `UserRepositoryTest`: Verify Spring Data JPA persistence, lookup queries, updates, and deletions.
+* `PatientServiceTest` and `AuthServiceTest`: Complete business logic verification isolating database dependencies.
 
 ---
 
