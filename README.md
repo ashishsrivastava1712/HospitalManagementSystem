@@ -431,6 +431,59 @@ The server will initialize on port 8080.
 
 ---
 
+## How to Start the Application
+
+Follow these step-by-step instructions to start the **Hospital Management System** REST API locally:
+
+### Step 1: Clone & Switch to the Code Branch (`develop`)
+```bash
+git clone https://github.com/ashishsrivastava1712/HospitalManagementSystem.git
+cd HospitalManagementSystem
+git checkout develop
+```
+
+### Step 2: Start MySQL & Create the Database
+Ensure MySQL 8.0+ is running on `localhost:3306`, then create the database:
+```sql
+CREATE DATABASE IF NOT EXISTS hospital_db;
+```
+Update `src/main/resources/application.properties` if your MySQL username/password differs from `root` / `root`.
+
+### Step 3: Start the Spring Boot Server
+**Option A — Using Maven Wrapper (Recommended):**
+```bash
+# Windows (PowerShell / Command Prompt)
+.\mvnw.cmd spring-boot:run
+
+# macOS / Linux
+./mvnw spring-boot:run
+```
+
+**Option B — Build & Run Executable JAR:**
+```bash
+# Windows
+.\mvnw.cmd clean package -DskipTests
+java -jar target\HospitalManagementSystem-0.0.1-SNAPSHOT.jar
+
+# macOS / Linux
+./mvnw clean package -DskipTests
+java -jar target/HospitalManagementSystem-0.0.1-SNAPSHOT.jar
+```
+
+**Option C — From IntelliJ IDEA / Eclipse:**
+Open `src/main/java/com/example/hms/HospitalManagementSystemApplication.java` and run `main()`.
+
+### Step 4: Verify the Application is Running
+The server starts on **`http://localhost:8080`**. Register a user and log in to receive a JWT:
+```bash
+curl -X POST http://localhost:8080/api/auth/register ^
+  -H "Content-Type: application/json" ^
+  -d "{\"email\":\"doctor@hospital.com\",\"password\":\"Password@123\"}"
+```
+Then use the token returned by `POST /api/auth/login` in the `Authorization: Bearer <token>` header to access `/api/patients`.
+
+---
+
 ## 10. Automated Testing
 
 The codebase includes comprehensive unit tests verifying controller mocking, JWT generation, password encryption, repository persistence, and service logic.
